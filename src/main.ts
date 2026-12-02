@@ -36,7 +36,7 @@ const printBtn = required<HTMLButtonElement>("print");
 const resetBtn = required<HTMLButtonElement>("reset");
 const status = required<HTMLParagraphElement>("status");
 
-let store = loadStore(localStorage);
+const store = loadStore(localStorage);
 let statusTimer = 0;
 
 buildChoices(weatherBox, WEATHER, WEATHER_LABELS);
@@ -326,7 +326,7 @@ async function copyText(text: string): Promise<boolean> {
     try {
       ok = document.execCommand("copy");
     } catch {
-      ok = false;
+      // Some browsers throw instead of returning false.
     }
     area.remove();
     return ok;
