@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Build a packing list from nights, weather, and what you'll be doing." />
+    <title>Packing list</title>
+  </head>
+  <body>
+    <div class="page">
+      <header class="mast">
+        <h1>Packing list</h1>
+        <p>Nights, weather, and what you'll actually be doing.</p>
+      </header>
+
+      <div class="layout">
+        <aside class="panel setup" aria-label="Trip">
+          <div class="field">
+            <label for="saved">Saved trips</label>
+            <div class="trip-row">
+              <select id="saved"></select>
+              <button type="button" id="new-trip" class="solid">New</button>
+              <button type="button" id="delete-trip">Delete</button>
+            </div>
+          </div>
+
+          <form id="trip" autocomplete="off">
+            <div class="field">
+              <label for="name">Trip name</label>
+              <input id="name" type="text" maxlength="80" placeholder="Weekend in Lisbon" />
+            </div>
+
+            <div class="nights">
+              <label>
+                Nights
+                <input id="nights" type="number" min="0" max="90" value="3" inputmode="numeric" />
+              </label>
+              <label class="check">
+                <input id="laundry" type="checkbox" />
+                Laundry available
+              </label>
+            </div>
+
+            <fieldset>
+              <legend>Weather</legend>
+              <div class="choices" id="weather"></div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Trip type and activities</legend>
+              <div class="choices" id="activities"></div>
+            </fieldset>
+          </form>
+        </aside>
+
+        <section class="panel list-panel" aria-labelledby="list-heading">
+          <div class="list-head">
+            <div>
+              <h2 id="list-heading">Packing list</h2>
+              <p id="summary"></p>
+            </div>
+            <div class="actions">
+              <button type="button" id="copy" class="solid">Copy</button>
+              <button type="button" id="print">Print</button>
+              <button type="button" id="reset">Reset checks</button>
+            </div>
+          </div>
+
+          <div id="groups"></div>
+
+          <form id="custom" class="custom">
+            <h3>Add an item</h3>
+            <div class="custom-row">
+              <label class="name-field">
+                Name
+                <input id="custom-name" type="text" maxlength="80" required />
+              </label>
+              <label>
+                Qty
+                <input id="custom-qty" type="number" min="1" max="99" value="1" />
+              </label>
+              <label>
+                Category
+                <select id="custom-category"></select>
+              </label>
+              <button type="submit">Add</button>
+            </div>
+          </form>
+
+          <p id="status" class="status" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+    </div>
+
+    <noscript>This page needs JavaScript to build the list.</noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
